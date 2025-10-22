@@ -22,7 +22,6 @@ class QuizRepository {
   }
   //
 
- 
   Quiz readQuiz() {
     final file = File('$filePath/quiz.json');
     final content = file.readAsStringSync();
@@ -38,7 +37,7 @@ class QuizRepository {
       );
     }).toList();
 
-    return Quiz.read( data['id'], questions);
+    return Quiz.read(data['id'], questions);
   }
 
   void writeQuiz(Quiz quiz) {
@@ -58,9 +57,36 @@ class QuizRepository {
     file.writeAsStringSync(jsonEncode(data), flush: true);
   }
 
+  List<Submition> readSubmissions(Quiz quiz) {
+    final file = File('$filePath/submission.json');
+    final content = file.readAsStringSync();
+    final data = jsonDecode(content) as List;
+
+    return data.map((sub) {
+      var answersJson = sub['answers'] as List;
+      var answers = answersJson.map((a) {
+        final question = quiz.questions.firstWhere(
+            (q) => q.title == a['questionTitle'],
+            orElse: () => throw Exception('Question not found in quiz'));
+
+        return Answer(
+          question: question,
+          answerChoice: a['selectedChoice'],
+        );
+      }).toList();
+
+      return Submition.read(
+        sub['id'],
+        sub['quizId'],
+        sub['playerName'],
+        answers,
+      );
+    }).toList();
+  }
+
   //AI Generate + Modify
   void addSubmition(Submition submition) {
-    final file = File('$filePath/submition.json');
+    final file = File('$filePath/submission.json');
     List<dynamic> existing = [];
 
     if (file.existsSync()) {

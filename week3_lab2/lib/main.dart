@@ -17,11 +17,11 @@ void main() {
   //       points: 50),
   // ];
 
-  QuizRepository quizRepo = QuizRepository();
+  QuizRepository quizRepo = QuizRepository('./data');
   Quiz quiz = quizRepo.readQuiz();
-
+  quizRepo.readSubmissions(quiz);
   // Quiz quiz = Quiz(questions: questions);
-  // quizRepo.writeQuiz(quiz);d
+  // quizRepo.writeQuiz(quiz);
 
   QuizConsole console = QuizConsole(quiz: quiz);
 

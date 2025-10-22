@@ -15,6 +15,13 @@ class Question {
     this.points = 1,
   }) : _id = Uuid().v1();
   get id => _id;
+  Question.read(
+    this._id,
+    this.title,
+    this.choices,
+    this.goodChoice,
+    this.points,
+  );
 }
 
 class Answer {
@@ -84,6 +91,9 @@ class Submition {
   Submition(this.quizId, this.playerName, this.answers)
       : this._id = Uuid().v1() {
     submitions.add(this);
+  }
+  Submition.read(this._id, this.quizId, this.playerName, this.answers){
+      submitions.add(this);
   }
   get id => this._id;
 }
